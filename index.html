@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News Dashboard</title>
+    <meta name="description"
+        content="Beautiful AI news aggregator displaying latest articles from Ben's Bites, The AI Rundown, and more">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+</head>
+
+<body>
+    <!-- Energy Beam Background Animation -->
+    <canvas id="energy-beam-canvas" class="energy-beam-bg"></canvas>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1 class="logo">AI News</h1>
+                    <p class="tagline">Latest AI insights, curated daily</p>
+                </div>
+
+                <div class="stats-section">
+                    <div class="stat-card">
+                        <span class="stat-value" id="total-count">0</span>
+                        <span class="stat-label">Articles</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="saved-count">0</span>
+                        <span class="stat-label">Saved</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filters -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all" id="filter-all">
+                    All Sources
+                </button>
+                <button class="filter-btn" data-filter="bens_bites" id="filter-bens-bites">
+                    Ben's Bites
+                </button>
+                <button class="filter-btn" data-filter="ai_rundown" id="filter-ai-rundown">
+                    The AI Rundown
+                </button>
+                <button class="filter-btn" data-filter="saved" id="filter-saved">
+                    ⭐ Saved
+                </button>
+            </div>
+
+            <button class="refresh-btn" id="refresh-btn" aria-label="Refresh articles">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
+                </svg>
+                Refresh
+            </button>
+
+            <button class="scraper-btn" id="scraper-btn" aria-label="Run scraper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M9 12l2 2 4-4" />
+                </svg>
+                Run Scraper
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Loading State -->
+            <div class="loading-state" id="loading-state">
+                <div class="loader"></div>
+                <p>Loading articles...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state hidden" id="empty-state">
+                <div class="empty-icon">📭</div>
+                <h2>No articles found</h2>
+                <p>Try running the scraper or changing your filter</p>
+            </div>
+
+            <!-- Articles Grid -->
+            <div class="articles-grid hidden" id="articles-grid">
+                <!-- Articles will be dynamically inserted here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="last-updated">
+                Last updated: <span id="last-updated-time">Never</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="energy-beam.js"></script>
+    <script src="app.js" defer></script>
+</body>
+
+</html>
